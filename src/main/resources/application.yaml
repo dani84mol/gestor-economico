@@ -1,3 +1,18 @@
 spring:
   application:
     name: gestor-economico
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/gestor_economico
+    username: admin
+    password: password123
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      # 'update' crea y actualiza las tablas automáticamente según tus clases Java (ideal en desarrollo)
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
