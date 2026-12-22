@@ -56,7 +56,7 @@ El servidor quedará disponible en `http://localhost:8080`. Al arrancar por prim
 - [x] **Fase 0:** Configuración inicial de Spring Boot, Docker PostgreSQL y entidades JPA (`main`)
 - [x] **Fase 1a:** Repositorios Spring Data JPA (`feat/repositories`)
 - [x] **Fase 1b:** Servicios y controladores REST para CRUD (`feat/api-rest`)
-- [ ] **Fase 1c:** Frontend inicial en Angular (`feat/angular-base`)
+- [x] **Fase 1c:** Frontend inicial en Angular (`feat/angular-base`)
 - [ ] **Fase 2:** Límites de presupuesto por etiqueta y automatización de ahorros (huchas)
 - [ ] **Fase 3:** Dashboard interactivo con gráficos
 - [ ] **Fase 4:** Módulo de inversiones con análisis de noticias y riesgo cuantificado mediante IA
