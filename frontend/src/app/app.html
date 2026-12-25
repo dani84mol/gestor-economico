@@ -1,79 +1,129 @@
-<main class="container">
-  <h1>Gestor Económico</h1>
+<!-- Notificación flotante (Toast) -->
+@if (notificacion) {
+  <div class="toast" [class.toast--exito]="notificacion.tipo === 'exito'" [class.toast--error]="notificacion.tipo === 'error'" role="status">
+    <span>{{ notificacion.tipo === 'exito' ? '✓' : '✕' }}</span>
+    <p>{{ notificacion.mensaje }}</p>
+  </div>
+}
 
-  <!-- Formulario para añadir movimiento -->
+<main class="container">
+  <header class="header">
+    <div>
+      <h1>Gestor Económico</h1>
+      <p class="subtitle">Control claro de tus ingresos, gastos y balance</p>
+    </div>
+  </header>
+
+  <!-- Tarjetas de resumen económico -->
+  <section class="summary-grid">
+    <article class="summary-card">
+      <span class="summary-card__label">Balance actual</span>
+      <strong class="summary-card__value" [class.text-pos]="balance >= 0" [class.text-neg]="balance < 0">
+        {{ balance | number:'1.2-2' }} €
+      </strong>
+    </article>
+
+    <article class="summary-card">
+      <span class="summary-card__label">Ingresos</span>
+      <strong class="summary-card__value text-pos">
+        +{{ totalIngresos | number:'1.2-2' }} €
+      </strong>
+    </article>
+
+    <article class="summary-card">
+      <span class="summary-card__label">Gastos</span>
+      <strong class="summary-card__value text-neg">
+        -{{ totalGastos | number:'1.2-2' }} €
+      </strong>
+    </article>
+  </section>
+
+  <!-- Formulario para nuevo movimiento -->
   <section class="card">
     <h2>Nueva Transacción</h2>
     <form (ngSubmit)="guardarTransaccion()" class="form-grid">
-      <input
-        type="number"
-        step="0.01"
-        [(ngModel)]="nuevaTransaccion.monto"
-        name="monto"
-        placeholder="Monto (€)"
-        required
-      />
-      <input
-        type="date"
-        [(ngModel)]="nuevaTransaccion.fecha"
-        name="fecha"
-        required
-      />
-      <input
-        type="text"
-        [(ngModel)]="nuevaTransaccion.descripcion"
-        name="descripcion"
-        placeholder="Descripción"
-      />
-      <select [(ngModel)]="nuevaTransaccion.tipo" name="tipo">
-        <option value="GASTO">Gasto</option>
-        <option value="INGRESO">Ingreso</option>
-      </select>
-      <select [(ngModel)]="nuevaTransaccion.categoria.id" name="categoriaId">
-        @for (cat of categorias; track cat.id) {
-          <option [value]="cat.id">{{ cat.nombre }} ({{ cat.tipo }})</option>
-        }
-      </select>
-      <button type="submit">Guardar</button>
+      <div class="field">
+        <label for="monto">Monto (€)</label>
+        <input id="monto" type="number" step="0.01" [(ngModel)]="nuevaTransaccion.monto" name="monto" placeholder="0.00" required />
+      </div>
+
+      <div class="field">
+        <label for="fecha">Fecha</label>
+        <input id="fecha" type="date" [(ngModel)]="nuevaTransaccion.fecha" name="fecha" required />
+      </div>
+
+      <div class="field field--wide">
+        <label for="descripcion">Descripción</label>
+        <input id="descripcion" type="text" [(ngModel)]="nuevaTransaccion.descripcion" name="descripcion" placeholder="Ej. Compra semanal, nómina..." />
+      </div>
+
+      <div class="field">
+        <label for="tipo">Tipo</label>
+        <select id="tipo" [(ngModel)]="nuevaTransaccion.tipo" name="tipo">
+          <option value="GASTO">Gasto</option>
+          <option value="INGRESO">Ingreso</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="categoria">Categoría</label>
+        <select id="categoria" [(ngModel)]="nuevaTransaccion.categoria.id" name="categoriaId">
+          @for (cat of categorias; track cat.id) {
+            <option [value]="cat.id">{{ cat.nombre }} ({{ cat.tipo }})</option>
+          }
+        </select>
+      </div>
+
+      <div class="field field--action">
+        <button type="submit" class="btn-primary">Guardar movimiento</button>
+      </div>
     </form>
   </section>
 
-  <!-- Lista de transacciones desde PostgreSQL -->
+  <!-- Lista de movimientos (responsive con scroll horizontal en móvil) -->
   <section class="card">
     <h2>Movimientos</h2>
     @if (transacciones.length === 0) {
-      <p>No hay movimientos registrados todavía.</p>
+      <p class="empty-state">No hay movimientos registrados todavía.</p>
     } @else {
-      <table>
-        <thead>
-          <tr>
-            <th>Fecha</th>
-            <th>Descripción</th>
-            <th>Categoría</th>
-            <th>Tipo</th>
-            <th>Monto</th>
-            <th>Acción</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (t of transacciones; track t.id) {
+      <div class="table-wrapper">
+        <table>
+          <thead>
             <tr>
-              <td>{{ t.fecha }}</td>
-              <td>{{ t.descripcion }}</td>
-              <td>
-                <span class="badge" [style.background-color]="t.categoria.color">
-                  {{ t.categoria.nombre }}
-                </span>
-              </td>
-              <td>{{ t.tipo }}</td>
-              <td>{{ t.monto | number:'1.2-2' }} €</td>
-              <td>
-                <button (click)="borrarTransaccion(t.id)">Eliminar</button>
-              </td>
+              <th>Fecha</th>
+              <th>Descripción</th>
+              <th>Categoría</th>
+              <th>Tipo</th>
+              <th class="text-right">Monto</th>
+              <th class="text-right">Acción</th>
             </tr>
-          }
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            @for (t of transacciones; track t.id) {
+              <tr>
+                <td>{{ t.fecha }}</td>
+                <td>{{ t.descripcion || 'Sin descripción' }}</td>
+                <td>
+                  <span class="badge" [style.background-color]="t.categoria.color">
+                    {{ t.categoria.nombre }}
+                  </span>
+                </td>
+                <td>
+                  <span class="pill" [class.pill--in]="t.tipo === 'INGRESO'" [class.pill--out]="t.tipo === 'GASTO'">
+                    {{ t.tipo }}
+                  </span>
+                </td>
+                <td class="text-right font-mono" [class.text-pos]="t.tipo === 'INGRESO'" [class.text-neg]="t.tipo === 'GASTO'">
+                  {{ t.tipo === 'INGRESO' ? '+' : '-' }}{{ t.monto | number:'1.2-2' }} €
+                </td>
+                <td class="text-right">
+                  <button type="button" class="btn-danger" (click)="borrarTransaccion(t.id)">Eliminar</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
     }
   </section>
 </main>
