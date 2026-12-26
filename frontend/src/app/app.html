@@ -17,7 +17,7 @@
   <!-- Tarjetas de resumen económico -->
   <section class="summary-grid">
     <article class="summary-card">
-      <span class="summary-card__label">Balance actual</span>
+      <span class="summary-card__label">Balance disponible</span>
       <strong class="summary-card__value" [class.text-pos]="balance >= 0" [class.text-neg]="balance < 0">
         {{ balance | number:'1.2-2' }} €
       </strong>
@@ -34,6 +34,13 @@
       <span class="summary-card__label">Gastos</span>
       <strong class="summary-card__value text-neg">
         -{{ totalGastos | number:'1.2-2' }} €
+      </strong>
+    </article>
+
+    <article class="summary-card">
+      <span class="summary-card__label">En Huchas</span>
+      <strong class="summary-card__value text-pos">
+        {{ totalEnHuchas | number:'1.2-2' }} €
       </strong>
     </article>
   </section>
@@ -80,7 +87,7 @@
     </form>
   </section>
 
-  <!-- Lista de movimientos (responsive con scroll horizontal en móvil) -->
+  <!-- Lista de movimientos -->
   <section class="card">
     <h2>Movimientos</h2>
     @if (transacciones.length === 0) {
@@ -123,6 +130,54 @@
             }
           </tbody>
         </table>
+      </div>
+    }
+  </section>
+
+  <!-- Sección de Huchas y Ahorro Automático -->
+  <section class="card">
+    <h2>Huchas de Ahorro</h2>
+
+    <form (ngSubmit)="guardarHucha()" class="form-grid form-grid--hucha">
+      <div class="field">
+        <label for="huchaNombre">Nombre</label>
+        <input id="huchaNombre" type="text" [(ngModel)]="nuevaHucha.nombre" name="huchaNombre" placeholder="Ej. Fondo Emergencia" required />
+      </div>
+      <div class="field">
+        <label for="huchaObjetivo">Objetivo (€)</label>
+        <input id="huchaObjetivo" type="number" step="0.01" [(ngModel)]="nuevaHucha.objetivo" name="huchaObjetivo" required />
+      </div>
+      <div class="field">
+        <label for="huchaPct">% Ahorro auto (de ingresos)</label>
+        <input id="huchaPct" type="number" step="0.1" [(ngModel)]="nuevaHucha.porcentajeAhorroAuto" name="huchaPct" placeholder="Ej. 10" />
+      </div>
+      <div class="field field--action">
+        <button type="submit" class="btn-primary">Crear hucha</button>
+      </div>
+    </form>
+
+    @if (huchas.length === 0) {
+      <p class="empty-state">Aún no tienes huchas creadas.</p>
+    } @else {
+      <div class="huchas-grid">
+        @for (h of huchas; track h.id) {
+          <article class="hucha-item">
+            <div class="hucha-item__top">
+              <strong>{{ h.nombre }}</strong>
+              <button type="button" class="btn-danger" (click)="borrarHucha(h.id)">Eliminar</button>
+            </div>
+            <p class="hucha-item__amounts">
+              <span class="text-pos font-mono">{{ h.saldoActual | number:'1.2-2' }} €</span>
+              <span class="subtitle"> / {{ h.objetivo | number:'1.2-2' }} €</span>
+            </p>
+            <div class="progress-bar">
+              <div class="progress-bar__fill" [style.width.%]="getProgresoHucha(h)"></div>
+            </div>
+            @if (h.porcentajeAhorroAuto && h.porcentajeAhorroAuto > 0) {
+              <small class="subtitle">Ahorro automático: {{ h.porcentajeAhorroAuto }}% de cada ingreso</small>
+            }
+          </article>
+        }
       </div>
     }
   </section>

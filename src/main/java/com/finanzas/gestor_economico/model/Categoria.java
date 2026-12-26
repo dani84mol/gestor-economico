@@ -1,6 +1,7 @@
 package com.finanzas.gestor_economico.model;
 
 import jakarta.persistence.*;
+import java.math.BigDecimal;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
@@ -27,4 +28,7 @@ public class Categoria {
 
     @Column(length = 7)
     private String color = "#3b82f6";
+
+    @Column(precision = 12, scale = 2)
+    private BigDecimal limiteMensual; // Opcional: tope de gasto mensual
 }

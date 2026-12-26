@@ -256,3 +256,55 @@ table {
   from { transform: translateY(12px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
 }
+
+/* Espaciado del formulario de huchas */
+.form-grid--hucha {
+  margin-bottom: 1.25rem;
+}
+
+/* Cuadrícula y tarjetas de huchas */
+.huchas-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.hucha-item {
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__amounts {
+    font-size: 0.95rem;
+  }
+}
+
+/* Barra de progreso */
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  background: var(--bg-card);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+
+  &__fill {
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+}

@@ -5,13 +5,27 @@ export interface Categoria {
   nombre: string;
   tipo: TipoMovimiento;
   color: string;
+  limiteMensual?: number | null;
 }
 
 export interface Transaccion {
   id?: number;
   monto: number;
-  fecha: string; // Formato 'YYYY-MM-DD'
+  fecha: string;
   descripcion: string;
   tipo: TipoMovimiento;
-  categoria: { id: number; nombre?: string; color?: string };
+  categoria: {
+    id: number;
+    nombre?: string;
+    color?: string;
+    limiteMensual?: number | null;
+  };
+}
+
+export interface Hucha {
+  id?: number;
+  nombre: string;
+  saldoActual: number;
+  objetivo: number;
+  porcentajeAhorroAuto?: number | null;
 }

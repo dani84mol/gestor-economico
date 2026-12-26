@@ -29,4 +29,7 @@ public class Hucha {
     @PositiveOrZero
     @Column(precision = 12, scale = 2)
     private BigDecimal objetivo;
+
+    @Column(precision = 5, scale = 2)
+    private BigDecimal porcentajeAhorroAuto; // Ej: 10.00 (%) de cada ingreso
 }

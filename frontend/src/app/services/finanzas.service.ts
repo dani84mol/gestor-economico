@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Categoria, Transaccion } from '../models/finanzas.model';
+import { Categoria, Transaccion, Hucha } from '../models/finanzas.model';
 
 @Injectable({
   providedIn: 'root'
@@ -19,6 +19,10 @@ export class FinanzasService {
     return this.http.post<Categoria>(`${this.apiUrl}/categorias`, categoria);
   }
 
+  eliminarCategoria(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/categorias/${id}`);
+  }
+
   // --- Transacciones ---
   getTransacciones(): Observable<Transaccion[]> {
     return this.http.get<Transaccion[]>(`${this.apiUrl}/transacciones`);
@@ -30,5 +34,18 @@ export class FinanzasService {
 
   eliminarTransaccion(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/transacciones/${id}`);
+  }
+
+  // --- Huchas ---
+  getHuchas(): Observable<Hucha[]> {
+    return this.http.get<Hucha[]>(`${this.apiUrl}/huchas`);
+  }
+
+  crearHucha(hucha: Hucha): Observable<Hucha> {
+    return this.http.post<Hucha>(`${this.apiUrl}/huchas`, hucha);
+  }
+
+  eliminarHucha(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/huchas/${id}`);
   }
 }
